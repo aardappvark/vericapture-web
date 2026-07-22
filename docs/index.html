@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeriCapture — Prove what's real</title>
+    <meta name="description" content="VeriCapture creates blockchain-verified proof for every photo and video you capture, secured on Solana. Your media never leaves your device.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0A0A0E; color: #ccc; line-height: 1.6; }
+        .container { max-width: 800px; margin: 0 auto; padding: 60px 24px; }
+        h1 { color: #fff; font-size: 40px; letter-spacing: -1px; margin-bottom: 8px; }
+        h1 span { color: #14F195; }
+        h2 { color: #14F195; font-size: 18px; margin-top: 40px; margin-bottom: 12px; }
+        p, li { color: #999; font-size: 15px; margin: 10px 0; }
+        ul { margin-left: 20px; }
+        a { color: #9945FF; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .tagline { color: #B8BCC4; font-size: 18px; margin-bottom: 32px; }
+        .nav { border-bottom: 1px solid #222; padding-bottom: 16px; margin-bottom: 40px; }
+        .nav a { margin-right: 20px; font-size: 14px; }
+        .card { background: #0E0E12; border: 1px solid #1C1C22; border-radius: 16px; padding: 24px; margin: 24px 0; }
+        .card h3 { color: #fff; font-size: 16px; margin-bottom: 6px; }
+        .steps { display: grid; gap: 16px; margin-top: 16px; }
+        .step { border-left: 2px solid #9945FF; padding-left: 16px; }
+        .step:nth-child(2) { border-color: #7D8FD6; }
+        .step:nth-child(3) { border-color: #14F195; }
+        .step b { color: #fff; display: block; font-size: 15px; }
+        .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #C9A4FF; }
+        .footer { border-top: 1px solid #222; padding-top: 24px; margin-top: 56px; color: #555; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="index.html">Home</a>
+            <a href="verify.html">Verify</a>
+            <a href="https://aardappvark.github.io/vericapture-legal/">Legal</a>
+            <a href="https://aardappvark.github.io/vericapture-legal/privacy.html">Privacy</a>
+            <a href="https://aardappvark.github.io/vericapture-legal/eula.html">EULA</a>
+        </div>
+
+        <h1>Veri<span>Capture</span></h1>
+        <p class="tagline">Prove what's real. Blockchain-verified proof for every photo and video you capture &mdash; secured on Solana.</p>
+
+        <div class="card">
+            <h3>Your media never leaves your device</h3>
+            <p>VeriCapture computes a SHA-256 hash of your photo or video on-device and records only that hash on the Solana blockchain. Your actual photos and videos are never uploaded, transmitted, or stored by us.</p>
+        </div>
+
+        <h2>How it works</h2>
+        <div class="steps">
+            <div class="step">
+                <b>1 &middot; Capture</b>
+                Take a photo or video right inside the VeriCapture camera.
+            </div>
+            <div class="step">
+                <b>2 &middot; Prove on-chain</b>
+                A SHA-256 hash is committed to Solana in two stages &mdash; only the hash, never your media.
+            </div>
+            <div class="step">
+                <b>3 &middot; Verify anywhere</b>
+                Anyone can check authenticity against the on-chain record, anytime.
+            </div>
+        </div>
+
+        <h2>Two-stage proof chain</h2>
+        <p>Stage 1 commits the content hash on-chain. The proof is then sealed into the file's own metadata, and Stage 2 commits the sealed hash &mdash; so any later tampering breaks the chain and verification fails.</p>
+
+        <h2>Verify a hash</h2>
+        <p>Have a hash to check? Use the <a href="verify.html">verify page</a>, or paste it into the Verify tab in the app.</p>
+
+        <h2>Platform</h2>
+        <p>VeriCapture is an Android application built for the Solana Seeker and compatible devices. Wallet connection is optional and used only for platform identity, SGT verification, and hash-recording payments &mdash; every transaction is approved by you in your own wallet.</p>
+
+        <h2>Important</h2>
+        <p>On-chain hashes prove that a file existed in a specific form at a specific time. They do <strong style="color:#ccc;">not</strong> prove who captured it, where, or that it was unaltered before hashing, and they are not legal evidence. See the <a href="https://aardappvark.github.io/vericapture-legal/disclaimer.html">disclaimer</a>.</p>
+
+        <h2>Legal</h2>
+        <p>
+            <a href="https://aardappvark.github.io/vericapture-legal/privacy.html">Privacy Policy</a> &middot;
+            <a href="https://aardappvark.github.io/vericapture-legal/terms.html">Terms of Service</a> &middot;
+            <a href="https://aardappvark.github.io/vericapture-legal/eula.html">EULA</a> &middot;
+            <a href="https://aardappvark.github.io/vericapture-legal/sanctions.html">Sanctions Policy</a>
+        </p>
+
+        <h2>Contact</h2>
+        <p><a href="mailto:aardappvark@proton.me">aardappvark@proton.me</a></p>
+        <p style="margin-top:4px;">MidMightBit Games<br>Melbourne, VIC, Australia</p>
+
+        <div class="footer">
+            <p>&copy; 2026 MidMightBit Games. Melbourne, VIC, Australia.</p>
+        </div>
+    </div>
+</body>
+</html>

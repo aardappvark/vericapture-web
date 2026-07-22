@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify a hash — VeriCapture</title>
+    <meta name="description" content="Open a VeriCapture proof hash in the app, or check it against the Solana on-chain record.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0A0A0E; color: #ccc; line-height: 1.6; }
+        .container { max-width: 800px; margin: 0 auto; padding: 60px 24px; }
+        h1 { color: #fff; font-size: 32px; margin-bottom: 8px; }
+        h1 span { color: #14F195; }
+        h2 { color: #14F195; font-size: 18px; margin-top: 32px; margin-bottom: 12px; }
+        p, li { color: #999; font-size: 15px; margin: 10px 0; }
+        a { color: #9945FF; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .nav { border-bottom: 1px solid #222; padding-bottom: 16px; margin-bottom: 32px; }
+        .nav a { margin-right: 20px; font-size: 14px; }
+        .hashbox { background: #0B0B10; border: 1px solid #1C1C22; border-radius: 16px; padding: 18px; margin: 18px 0;
+                   font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #C9A4FF; word-break: break-all; }
+        .btn { display: inline-block; background: #9945FF; color: #fff; font-weight: 700; padding: 14px 22px;
+               border-radius: 14px; margin: 8px 8px 8px 0; font-size: 15px; }
+        .btn:hover { text-decoration: none; opacity: .9; }
+        .btn.secondary { background: transparent; border: 1px solid #1E1E1E; color: #fff; }
+        .muted { color: #666; font-size: 13px; }
+        .footer { border-top: 1px solid #222; padding-top: 24px; margin-top: 48px; color: #555; font-size: 13px; }
+        #nohash { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="index.html">Home</a>
+            <a href="verify.html">Verify</a>
+            <a href="https://aardappvark.github.io/vericapture-legal/">Legal</a>
+        </div>
+
+        <h1>Verify a <span>hash</span></h1>
+
+        <div id="hasview">
+            <p>This proof hash was shared with you:</p>
+            <div class="hashbox" id="hashval">&mdash;</div>
+            <p>
+                <a class="btn" id="openapp" href="#">Open in VeriCapture</a>
+                <a class="btn secondary" id="explorer" target="_blank" rel="noopener noreferrer" href="#">Search Solana Explorer</a>
+            </p>
+            <p class="muted">"Open in VeriCapture" requires the app to be installed on this device. It hands the hash to the app's Verify screen; nothing is uploaded.</p>
+        </div>
+
+        <div id="nohash">
+            <p>No hash was supplied in the link. A VeriCapture verify link looks like:</p>
+            <div class="hashbox">…/verify.html?hash=&lt;64-character SHA-256 hash&gt;</div>
+            <p>You can also paste a hash directly into the <strong style="color:#ccc;">Verify</strong> tab in the VeriCapture app.</p>
+        </div>
+
+        <h2>What this proves</h2>
+        <p>A matching on-chain record shows that a file with exactly this SHA-256 hash existed at the time it was recorded. It does <strong style="color:#ccc;">not</strong> prove who captured the file, where it was captured, or that it was unaltered before hashing &mdash; and it is not legal evidence. See the <a href="https://aardappvark.github.io/vericapture-legal/disclaimer.html">disclaimer</a>.</p>
+
+        <div class="footer">
+            <p>&copy; 2026 MidMightBit Games. Melbourne, VIC, Australia.</p>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var hash = new URLSearchParams(window.location.search).get('hash') || '';
+            hash = hash.trim();
+            var valid = /^[0-9a-fA-F]{64}$/.test(hash);
+            if (valid) {
+                document.getElementById('hashval').textContent = hash;
+                document.getElementById('openapp').href = 'vericapture://verify?hash=' + encodeURIComponent(hash);
+                document.getElementById('explorer').href =
+                    'https://explorer.solana.com/?cluster=mainnet-beta&q=' + encodeURIComponent(hash);
+            } else {
+                document.getElementById('hasview').style.display = 'none';
+                document.getElementById('nohash').style.display = 'block';
+            }
+        })();
+    </script>
+</body>
+</html>
